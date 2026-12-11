@@ -227,28 +227,62 @@ $('#copyCode').addEventListener('click', async () => toast((await copyText(codeR
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-/* ===== 企业微信客服：只在微信内跳转，其余环境复制链接 ===== */
+/* ===== 企业微信客服：先尝试唤起微信，失败自动回到本页并复制链接 ===== */
 const IS_WX = /MicroMessenger/i.test(navigator.userAgent);
-(function(){
+const KF_KEY = 'qz-kf-try';
+
+function kfCopyLink() {
+  const url = (C.help && C.help.kfUrl) || '';
+  if (!url) return Promise.resolve(false);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(url).then(() => true).catch(() => kfCopyFallback(url));
+  }
+  return Promise.resolve(kfCopyFallback(url));
+}
+function kfCopyFallback(url) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = url; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+
+/* 从客服页被 history.back() 弹回来时触发 */
+function kfReturnCheck() {
+  const ts = Number(sessionStorage.getItem(KF_KEY) || 0);
+  if (!ts) return;
+  sessionStorage.removeItem(KF_KEY);
+  if (Date.now() - ts > 20000) return;
+  setTimeout(async () => {
+    toast('微信唤起失败，请复制链接到微信使用');
+    const ok = await kfCopyLink();
+    setTimeout(() => toast(ok ? '链接已复制，去微信里粘贴打开' : '复制失败，请长按链接手动复制'), 2100);
+  }, 350);
+}
+
+(function kfInit() {
   const a = $('#kfGo');
   if (!a) return;
-  const hint = $('#cKf');
   if (!C.help || !C.help.kfUrl) { a.closest('.row').style.display = 'none'; return; }
   a.href = C.help.kfUrl;
-  if (!IS_WX) {
-    a.textContent = '复制链接';
-    if (hint) hint.textContent = '复制后到微信里打开';
-    a.removeAttribute('target');
-    a.addEventListener('click', async (e) => {
-      e.preventDefault();
-      const ok = await copyText(C.help.kfUrl);
-      toast(ok ? '客服链接已复制，请在微信里粘贴打开' : '复制失败，请长按链接复制');
-    });
+  if (IS_WX) {
+    a.textContent = '一键跳转';
+    if ($('#cKf')) $('#cKf').textContent = '点击直接进客服会话';
   } else {
     a.textContent = '一键跳转';
-    if (hint) hint.textContent = '点击直接进客服会话';
+    a.removeAttribute('target');           // 同标签页打开，对方的 history.back() 才能回到这里
+    if ($('#cKf')) $('#cKf').textContent = '点一下，自动唤起微信';
+    a.addEventListener('click', () => {
+      sessionStorage.setItem(KF_KEY, String(Date.now()));
+    });
   }
 })();
+
+window.addEventListener('pageshow', e => { if (e.persisted) kfReturnCheck(); });
+kfReturnCheck();
 </script>
 </body>
 </html>
