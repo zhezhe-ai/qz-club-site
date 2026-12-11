@@ -82,11 +82,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .contact .row:last-child{border-bottom:0;padding-bottom:0}
 .contact .k{font-size:13px;color:var(--ink-3)}
 .contact .v{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
-.contact a.copy{text-decoration:none;display:inline-flex;align-items:center}
-.contact a.kf-row{text-decoration:none;background:#f3f0ff;border:1px solid #e2dbff;border-radius:11px;padding:13px 14px;margin-bottom:8px;border-bottom:1px solid #e2dbff}
-.contact a.kf-row:active{background:#ece6ff}
-.contact .kf-go{color:#6f58ea;font-size:12.5px;font-weight:600;flex:0 0 auto;white-space:nowrap}
-.contact .kf-row .k{color:#6f58ea;font-weight:600}
+.contact a.copy{text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.contact a.copy.go{background:#f3f0ff;border-color:#ddd6ff;color:#6f58ea;font-weight:600}
 .contact .copy{font-size:11.5px;color:#6f58ea;border:1px solid #ddd8ff;border-radius:7px;padding:4px 9px;background:#fff}
 
 /* 底部 */
@@ -133,10 +130,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <div class="contact">
   <h3>还没解决？直接找我们</h3>
-  <a class="row kf-row" id="kfGo" href="#" target="_blank" rel="noopener"><span class="k" id="kfLabel">企业微信客服</span><span class="v kf-go">直接进客服会话 ›</span></a>
-  <div class="row"><span class="k">客服微信</span><span class="v" id="cWechat">—</span><button class="copy" id="copyWechat">复制</button></div>
-  <div class="row"><span class="k">邮箱</span><span class="v" id="cEmail">—</span><button class="copy" id="copyEmail">复制</button></div>
+  <div class="row"><span class="k">企业微信客服</span><span class="v" id="cKf">点击进入客服会话</span><a class="copy go" id="kfGo" href="#" target="_blank" rel="noopener">一键跳转</a></div>
+  <div class="row"><span class="k">邮箱</span><span class="v" id="cEmail">—</span><a class="copy go" id="mailGo" href="#">一键跳转</a></div>
   <div class="row"><span class="k">店铺口令</span><span class="v" id="cCode">—</span><button class="copy" id="copyCode">复制</button></div>
+</div>
 </div>
 
 <footer class="foot">
@@ -173,11 +170,10 @@ const codeRaw = String(C.enter.code || '');
 const codeShow = codeRaw.length === 8 ? codeRaw.slice(0,4) + ' ' + codeRaw.slice(4) : codeRaw;
 
 /* 填充联系方式 */
-$('#cWechat').textContent = C.help.wechat || '—';
-$('#kfLabel').textContent = C.help.kfLabel || '企业微信客服';
-
-if (C.help.kfUrl) $('#kfGo').href = C.help.kfUrl; else document.querySelector('.kf-row').style.display='none';
 $('#cEmail').textContent = C.help.email || '—';
+if (C.help.email) $('#mailGo').href = 'mailto:' + C.help.email;
+if (C.help.kfUrl) { $('#kfGo').href = C.help.kfUrl; } else { $('#kfGo').closest('.row').style.display='none'; }
+$('#cKf').textContent = C.help.kfHint || '点击进入客服会话';
 $('#cCode').textContent = codeShow;
 
 /* 替换正文里的变量 */
@@ -229,8 +225,6 @@ async function copyText(t) {
     ta.remove(); return ok;
   }
 }
-$('#copyWechat').addEventListener('click', async () => toast((await copyText(C.help.wechat || '')) ? '微信已复制' : '复制失败'));
-$('#copyEmail').addEventListener('click', async () => toast((await copyText(C.help.email || '')) ? '邮箱已复制' : '复制失败'));
 $('#copyCode').addEventListener('click', async () => toast((await copyText(codeRaw)) ? '口令已复制' : '复制失败'));
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }

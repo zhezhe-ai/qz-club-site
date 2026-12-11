@@ -81,7 +81,7 @@ window.QZ = {
     note: '店里的事优先在 IE起玩 App 里找店铺客服，响应最快。',
     kfUrl: 'https://work.weixin.qq.com/kfid/kfc462e7b751bcf15f6',
     kfLabel: '企业微信客服',
-    kfHint: '点右侧直接进客服会话',
+    kfHint: '点击直接进客服',
     items: [
       {
         id: 'enter',
@@ -111,7 +111,7 @@ window.QZ = {
       {
         id: 'contact',
         title: '联系我们',
-        body: `客服微信：{wechat}\n邮箱：{email}\n\n{note}\n\n工作时间：每天 10:00 - 次日 2:00，急事直接发消息，看到就回。`,
+        body: `企业微信客服：点下方「一键跳转」直接进客服会话\n邮箱：{email}\n\n{note}\n\n工作时间：每天 10:00 - 次日 2:00，急事直接发消息，看到就回。`,
       },
     ],
   },
