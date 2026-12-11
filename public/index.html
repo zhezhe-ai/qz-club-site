@@ -381,7 +381,8 @@ ul,ol{list-style:none}
     <p class="sub" id="oaSub">扫码直接进店，或关注公众号 / 视频号</p>
     <div id="oaBody"></div>
     <div class="modal-actions" style="margin-top:14px">
-      <button class="btn btn-grad btn-block" data-enter>先复制口令进店</button>
+      <a class="btn btn-grad btn-block" id="kfBtn" href="#" target="_blank" rel="noopener">联系在线客服</a>
+      <button class="btn btn-line btn-block" data-enter>先复制口令进店</button>
     </div>
   </div>
 </div>
@@ -521,6 +522,11 @@ function closeDl() {
 }
 $$('[data-dl-open]').forEach(b => b.addEventListener('click', openDl));
 $$('[data-dl-close]').forEach(b => b.addEventListener('click', closeDl));
+
+/* ===== 企微在线客服 ===== */
+const kfEl = $('#kfBtn');
+if (kfEl && C.help && C.help.kfUrl) kfEl.href = C.help.kfUrl;
+else if (kfEl) kfEl.style.display = 'none';
 
 /* ===== H5 进店按钮 ===== */
 const entryCfg = C.entry || {};

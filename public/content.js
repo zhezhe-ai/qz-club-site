@@ -76,9 +76,12 @@ window.QZ = {
 
   /* 帮助中心（文字、邮箱、联系方式都在这里改） */
   help: {
-    email: 'qz-dianjing@qq.com',
+    email: 'qz@xingjingtech.cn',
     wechat: 'QZ-dianjing',
     note: '店里的事优先在 IE起玩 App 里找店铺客服，响应最快。',
+    kfUrl: 'https://work.weixin.qq.com/kfid/kfc462e7b751bcf15f6',
+    kfLabel: '企业微信客服',
+    kfHint: '点右侧直接进客服会话',
     items: [
       {
         id: 'enter',
