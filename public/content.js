@@ -113,6 +113,14 @@ window.QZ = {
     ],
   },
 
+  /* 立即进店（H5，免下载 App） */
+  entry: {
+    h5: 'https://ieqw-h5-ae6.haiqi8.cn/ieqw/index.html#/pages/index/home?pwd_code=50824791&t=1796964522',
+    h5Label: '立即进店',
+    h5Desc: '扫码打开 H5 店铺，不用下载 App',
+    h5Btn: '立即进店',
+  },
+
   /* 关注入口：微信扫码 */
   official: {
     wechat: 'assets/wechat-oa.png',

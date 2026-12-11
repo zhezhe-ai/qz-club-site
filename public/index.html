@@ -210,10 +210,15 @@ ul,ol{list-style:none}
 @media(min-width:900px) and (max-width:1100px){
   body{max-width:920px}
 }
-.oa-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
-.oa-grid figure{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
-.oa-grid img{width:100%;max-width:132px;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#fff}
-.oa-grid figcaption{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.oa-list{display:grid;gap:10px;margin-bottom:4px}
+.oa-row{display:flex;align-items:center;gap:14px;background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;color:inherit}
+.oa-row img{width:104px;height:104px;border-radius:10px;background:#fff;flex:0 0 auto;object-fit:contain;border:1px solid #eef0f6}
+.oa-row .t{min-width:0}
+.oa-row .t b{display:block;font-size:14.5px;font-weight:700;margin-bottom:4px}
+.oa-row .t span{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.oa-row .t i{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:600;color:#6f58ea}
+@media(max-width:899px){.hero .actions{gap:9px}.hero .actions .btn-block{order:-1;height:52px;font-size:16px}}
+.hero .actions .btn-line{flex:1 1 0;min-width:132px}
 </style>
 </head>
 <body>
@@ -245,7 +250,8 @@ ul,ol{list-style:none}
       <h1>单子认真打<br><em>人也认真待</em></h1>
       <p class="lead" data-f="hero.lead">QZ三角洲电竞，开在 IE起玩 平台上。制度写明白，钱结算清楚，人也别受委屈。</p>
       <div class="actions">
-        <button class="btn btn-grad btn-lg" data-enter data-f="hero.enterBtn">复制口令进店</button>
+        <a class="btn btn-grad btn-lg btn-block" id="h5Btn" href="#" target="_blank" rel="noopener" data-f="entry.h5Btn">立即进店</a>
+        <button class="btn btn-line btn-lg" data-enter data-f="hero.enterBtn">复制口令进店</button>
         <button class="btn btn-line btn-lg" data-dl-open data-f="hero.dlBtn">下载 IE起玩</button>
       </div>
     </div>
@@ -371,8 +377,8 @@ ul,ol{list-style:none}
   <div class="modal-bg" data-oa-close></div>
   <div class="modal-panel">
     <button class="modal-close" data-oa-close aria-label="关闭">×</button>
-    <h3 id="oaTitle">关注我们</h3>
-    <p class="sub" id="oaSub">微信扫码关注公众号，或扫码看视频号</p>
+    <h3 id="oaTitle">扫码找我们</h3>
+    <p class="sub" id="oaSub">扫码直接进店，或关注公众号 / 视频号</p>
     <div id="oaBody"></div>
     <div class="modal-actions" style="margin-top:14px">
       <button class="btn btn-grad btn-block" data-enter>先复制口令进店</button>
@@ -516,17 +522,28 @@ function closeDl() {
 $$('[data-dl-open]').forEach(b => b.addEventListener('click', openDl));
 $$('[data-dl-close]').forEach(b => b.addEventListener('click', closeDl));
 
+/* ===== H5 进店按钮 ===== */
+const entryCfg = C.entry || {};
+const h5Btn = $('#h5Btn');
+if (h5Btn && entryCfg.h5) h5Btn.href = entryCfg.h5;
+else if (h5Btn) h5Btn.style.display = 'none';
+
 /* ===== 公众号 ===== */
 const oaModal = $('#oaModal');
 function openOa() {
   const oa = C.official || {};
-  if (oa.url) { window.open(oa.url, '_blank', 'noopener'); return; }
-  const list = [];
-  if (oa.wechat)   list.push({ src: oa.wechat,   label: oa.wechatLabel   || '公众号' });
-  if (oa.channels) list.push({ src: oa.channels, label: oa.channelsLabel || '视频号' });
-  $('#oaBody').innerHTML = list.length
-    ? `<div class="oa-grid">${list.map(i =>
-        `<figure><img src="${i.src}" alt="${i.label}二维码"><figcaption>${i.label}</figcaption></figure>`).join('')}</div>`
+  const entry = C.entry || {};
+  const rows = [];
+  if (entry.h5) rows.push({ src: entry.h5Qr || 'assets/shop-qrcode.png', label: entry.h5Label || '立即进店', desc: entry.h5Desc || '扫码打开 H5 店铺，不用下载 App', href: entry.h5 });
+  if (oa.wechat) rows.push({ src: oa.wechat, label: oa.wechatLabel || '公众号', desc: oa.wechatDesc || '关注官方公众号，看公告和活动' });
+  if (oa.channels) rows.push({ src: oa.channels, label: oa.channelsLabel || '视频号', desc: oa.channelsDesc || '看视频号里的实战片段' });
+  $('#oaBody').innerHTML = rows.length
+    ? `<div class="oa-list">${rows.map(r => {
+        const inner = `<img src="${r.src}" alt="${r.label}二维码"><div class="t"><b>${r.label}</b><span>${r.desc}</span>${r.href ? '<i>或直接点开 ›</i>' : ''}</div>`;
+        return r.href
+          ? `<a class="oa-row" href="${r.href}" target="_blank" rel="noopener">${inner}</a>`
+          : `<div class="oa-row">${inner}</div>`;
+      }).join('')}</div>`
     : `<div class="modal-code" style="justify-content:center"><div style="text-align:center"><div class="l">公众号</div><div class="n" style="font-size:16px">正在开通中</div></div></div>`;
   oaModal.classList.add('is-open');
   oaModal.setAttribute('aria-hidden', 'false');
