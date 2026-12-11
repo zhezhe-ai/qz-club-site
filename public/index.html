@@ -525,8 +525,19 @@ $$('[data-dl-close]').forEach(b => b.addEventListener('click', closeDl));
 
 /* ===== 企微在线客服 ===== */
 const kfEl = $('#kfBtn');
-if (kfEl && C.help && C.help.kfUrl) kfEl.href = C.help.kfUrl;
-else if (kfEl) kfEl.style.display = 'none';
+const IS_WX_KF = /MicroMessenger/i.test(navigator.userAgent);
+if (kfEl && C.help && C.help.kfUrl) {
+  kfEl.href = C.help.kfUrl;
+  if (!IS_WX_KF) {
+    kfEl.textContent = '复制客服链接';
+    kfEl.removeAttribute('target');
+    kfEl.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const ok = await copyText(C.help.kfUrl);
+      toast(ok ? '客服链接已复制，请在微信里粘贴打开' : '复制失败，请长按复制');
+    });
+  }
+} else if (kfEl) kfEl.style.display = 'none';
 
 /* ===== H5 进店按钮 ===== */
 const entryCfg = C.entry || {};

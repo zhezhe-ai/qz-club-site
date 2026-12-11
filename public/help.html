@@ -172,8 +172,6 @@ const codeShow = codeRaw.length === 8 ? codeRaw.slice(0,4) + ' ' + codeRaw.slice
 /* 填充联系方式 */
 $('#cEmail').textContent = C.help.email || '—';
 if (C.help.email) $('#mailGo').href = 'mailto:' + C.help.email;
-if (C.help.kfUrl) { $('#kfGo').href = C.help.kfUrl; } else { $('#kfGo').closest('.row').style.display='none'; }
-$('#cKf').textContent = C.help.kfHint || '点击进入客服会话';
 $('#cCode').textContent = codeShow;
 
 /* 替换正文里的变量 */
@@ -228,6 +226,29 @@ async function copyText(t) {
 $('#copyCode').addEventListener('click', async () => toast((await copyText(codeRaw)) ? '口令已复制' : '复制失败'));
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ===== 企业微信客服：只在微信内跳转，其余环境复制链接 ===== */
+const IS_WX = /MicroMessenger/i.test(navigator.userAgent);
+(function(){
+  const a = $('#kfGo');
+  if (!a) return;
+  const hint = $('#cKf');
+  if (!C.help || !C.help.kfUrl) { a.closest('.row').style.display = 'none'; return; }
+  a.href = C.help.kfUrl;
+  if (!IS_WX) {
+    a.textContent = '复制链接';
+    if (hint) hint.textContent = '复制后到微信里打开';
+    a.removeAttribute('target');
+    a.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const ok = await copyText(C.help.kfUrl);
+      toast(ok ? '客服链接已复制，请在微信里粘贴打开' : '复制失败，请长按链接复制');
+    });
+  } else {
+    a.textContent = '一键跳转';
+    if (hint) hint.textContent = '点击直接进客服会话';
+  }
+})();
 </script>
 </body>
 </html>
