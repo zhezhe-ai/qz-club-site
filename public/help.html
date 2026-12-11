@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>帮助中心 · QZ三角洲电竞</title>
+<style>
+:root{
+  --ink:#15161c;--ink-2:#5f6472;--ink-3:#9aa0ad;--line:#ebedf4;
+  --grad:linear-gradient(96deg,#4c5bff 0%,#8b5cff 55%,#c45cff 100%);
+  --font:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#f2f3f8}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.75;max-width:680px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* 顶栏 */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px}
+.nav-in b{font-size:15px;font-weight:700}
+.nav-in .back{margin-left:auto;font-size:13px;color:var(--ink-2);border:1px solid #e2e5ef;border-radius:9px;height:34px;padding:0 12px;display:inline-flex;align-items:center}
+
+/* banner */
+.banner{
+  position:relative;overflow:hidden;padding:36px 22px 34px;
+  background:linear-gradient(120deg,#5b6bff 0%,#7f63ff 55%,#a45cff 100%);
+  color:#fff;
+}
+.banner::before,.banner::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
+.banner::before{width:160px;height:160px;right:-40px;top:-50px;background:radial-gradient(circle at 30% 30%,#fff8,#fff0)}
+.banner::after{width:120px;height:120px;left:-50px;bottom:-60px;background:radial-gradient(circle at 30% 30%,#fff6,#fff0)}
+.banner h1{position:relative;z-index:1;font-size:26px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.banner p{position:relative;z-index:1;font-size:13px;opacity:.88}
+.banner .tag{
+  position:relative;z-index:1;display:inline-block;margin-bottom:12px;
+  font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+}
+
+/* 面包屑 */
+.crumb{padding:16px 20px 0;font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.crumb b{color:var(--ink);font-weight:600}
+.crumb .sep{color:#c8ccd6}
+
+/* 分类 tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--ink-2);
+  border:1px solid #e6e8f0;background:#fff;transition:all .18s;white-space:nowrap;
+}
+.tab[aria-current="true"]{color:#fff;background:var(--grad);border-color:transparent;box-shadow:0 8px 18px -8px rgba(108,88,240,.6)}
+
+/* 文章 */
+.doc{margin:18px 20px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 14px 34px -24px rgba(50,60,110,.35)}
+.doc h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc .body{font-size:14px;line-height:1.9;color:#3c414d;white-space:pre-line;word-break:break-word}
+.doc .body a{color:#6f58ea}
+
+/* 联系条 */
+.contact{margin:18px 20px 0;background:#f6f7fb;border:1px solid var(--line);border-radius:16px;padding:16px}
+.contact h3{font-size:13.5px;font-weight:700;margin-bottom:8px}
+.contact .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #e2e5ef}
+.contact .row:last-child{border-bottom:0;padding-bottom:0}
+.contact .k{font-size:12.5px;color:var(--ink-3)}
+.contact .v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.contact .copy{font-size:11.5px;color:#6f58ea;border:1px solid #ddd8ff;border-radius:7px;padding:4px 9px;background:#fff}
+
+/* 底部 */
+.foot{padding:26px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.foot a{color:#6f58ea;font-weight:600}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);max-width:calc(100vw - 36px);padding:10px 16px;border-radius:10px;background:#1a1c25;color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <b>帮助中心</b>
+    <a class="back" href="index.html">← 返回店铺</a>
+  </div>
+</header>
+
+<div class="banner">
+  <span class="tag">QZ三角洲电竞</span>
+  <h1>遇到问题，先看这里</h1>
+  <p>进店、下载、售后、联系客服，都写在下面</p>
+</div>
+
+<div class="crumb">帮助中心 <span class="sep">›</span> <b id="curTitle">怎么进店</b></div>
+
+<nav class="tabs" id="tabs" aria-label="帮助分类"></nav>
+
+<article class="doc">
+  <h2 id="docTitle">怎么进店</h2>
+  <div class="body" id="docBody"></div>
+</article>
+
+<div class="contact">
+  <h3>还没解决？直接找我们</h3>
+  <div class="row"><span class="k">客服微信</span><span class="v" id="cWechat">—</span><button class="copy" id="copyWechat">复制</button></div>
+  <div class="row"><span class="k">邮箱</span><span class="v" id="cEmail">—</span><button class="copy" id="copyEmail">复制</button></div>
+  <div class="row"><span class="k">店铺口令</span><span class="v" id="cCode">—</span><button class="copy" id="copyCode">复制</button></div>
+</div>
+
+<footer class="foot">
+  <span>© 2026 QZ三角洲电竞</span>
+  <a href="index.html">回店铺 →</a>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="content.js"></script>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+
+function merge(base, over) {
+  const out = JSON.parse(JSON.stringify(base));
+  (function walk(a, b) {
+    for (const k in b) {
+      if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) walk(a[k], b[k]);
+      else a[k] = b[k];
+    }
+  })(out, over);
+  return out;
+}
+const BASE = window.QZ;
+let C = BASE;
+try {
+  const saved = JSON.parse(localStorage.getItem('qz-content') || 'null');
+  if (saved) C = merge(BASE, saved);
+} catch (e) {}
+
+const items = (C.help && C.help.items) || [];
+const codeRaw = String(C.enter.code || '');
+const codeShow = codeRaw.length === 8 ? codeRaw.slice(0,4) + ' ' + codeRaw.slice(4) : codeRaw;
+
+/* 填充联系方式 */
+$('#cWechat').textContent = C.help.wechat || '—';
+$('#cEmail').textContent = C.help.email || '—';
+$('#cCode').textContent = codeShow;
+
+/* 替换正文里的变量 */
+function fill(t) {
+  return String(t || '')
+    .replace(/\{wechat\}/g, C.help.wechat || '')
+    .replace(/\{email\}/g, C.help.email || '')
+    .replace(/\{note\}/g, C.help.note || '')
+    .replace(/\{code\}/g, codeShow);
+}
+
+/* tabs */
+$('#tabs').innerHTML = items.map((it, i) =>
+  `<button class="tab" data-id="${it.id}" aria-current="${i === 0}">${esc(it.title)}</button>`).join('');
+
+function show(id) {
+  const it = items.find(x => x.id === id) || items[0];
+  if (!it) return;
+  $('#docTitle').textContent = it.title;
+  $('#curTitle').textContent = it.title;
+  $('#docBody').textContent = fill(it.body);
+  $$('#tabs .tab').forEach(t => t.setAttribute('aria-current', String(t.dataset.id === it.id)));
+  const active = $(`#tabs .tab[data-id="${it.id}"]`);
+  if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+}
+
+$$('#tabs .tab').forEach(t => t.addEventListener('click', () => {
+  history.replaceState(null, '', '#' + t.dataset.id);
+  show(t.dataset.id);
+}));
+
+const initial = (location.hash || '').replace('#', '') || (items[0] && items[0].id);
+show(initial);
+
+/* toast + 复制 */
+let toastTimer;
+function toast(m) {
+  const el = $('#toast'); el.textContent = m; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+    ta.remove(); return ok;
+  }
+}
+$('#copyWechat').addEventListener('click', async () => toast((await copyText(C.help.wechat || '')) ? '微信已复制' : '复制失败'));
+$('#copyEmail').addEventListener('click', async () => toast((await copyText(C.help.email || '')) ? '邮箱已复制' : '复制失败'));
+$('#copyCode').addEventListener('click', async () => toast((await copyText(codeRaw)) ? '口令已复制' : '复制失败'));
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+</script>
+</body>
+</html>
