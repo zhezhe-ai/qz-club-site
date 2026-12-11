@@ -388,7 +388,7 @@ ul,ol{list-style:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="content.js"></script>
+<script>document.write('<script src="content.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
