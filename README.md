@@ -18,3 +18,12 @@ public/            要部署的静态文件
   assets/          图片与安装包
 .github/workflows/deploy.yml   自动部署
 ```
+
+## 改内容怎么生效
+
+1. 在 GitHub 网页打开 `public/content.js`
+2. 点右上角铅笔图标编辑
+3. 改完点 `Commit changes`
+4. 约 90 秒后 https://qzdianjing.bond 自动更新
+
+也可以在 GitHub App / 电脑上改，流程一样。
