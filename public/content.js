@@ -113,6 +113,14 @@ window.QZ = {
     ],
   },
 
+  /* 关注入口：微信扫码 */
+  official: {
+    wechat: 'assets/wechat-oa.png',
+    channels: 'assets/wechat-channels.png',
+    wechatLabel: '公众号',
+    channelsLabel: '视频号',
+  },
+
   /* 图片（管理后台上传后覆盖这里） */
   images: {
     logo: 'assets/qz-icon.webp',
